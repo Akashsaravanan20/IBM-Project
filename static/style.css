@@ -1,0 +1,147 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    color: #263445;
+    line-height: 1.6;
+}
+
+.container {
+    width:  min(900px, 92%);
+    margin: 40px auto;
+}
+
+header {
+    background: linear-gradient(135deg, #142b4a, #205b83);
+    color: white;
+    text-align: center;
+    padding: 32px 20px;
+    border-radius: 12px;
+}
+
+.shield {
+    font-size: 36px;
+    margin-bottom: 8px;
+}
+
+header h1 {
+    margin-bottom: 8px;
+}
+
+.panel {
+    background: white;
+    margin-top: 24px;
+    padding: 26px;
+    border-radius: 12px;
+    box-shadow: 0 3px 14px rgba(20, 43, 74, 0.08);
+}
+
+.panel h2 {
+    color: #142b4a;
+    margin-bottom: 10px;
+}
+
+form {
+    margin-top: 18px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+textarea {
+    display: block;
+    width: 100%;
+    min-height: 220px;
+    padding: 14px;
+    border: 1px solid #b8c4d1;
+    border-radius: 7px;
+    font-family: monospace;
+    font-size: 14px;
+    resize: vertical;
+}
+
+textarea:focus {
+    outline: 2px solid #70b8ef;
+    border-color: #0879d1;
+}
+
+button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 14px;
+    background: #0879d1;
+    color: white;
+    border: 0;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #055b9e;
+}
+
+.hint {
+    margin-top: 12px;
+    color: #657487;
+    font-size: 13px;
+}
+
+.finding {
+    background: #fff0f0;
+    border-left: 5px solid #e53935;
+    padding: 15px;
+    margin-top: 14px;
+    border-radius: 5px;
+}
+
+.finding h3, .danger {
+    color: #c62828;
+}
+
+.success {
+    color: #176b35;
+    padding: 18px;
+    background: #e8f5e9;
+    border-radius: 7px;
+}
+
+.error {
+    background: #ffebee;
+    color: #b71c1c;
+    padding: 18px;
+    margin-top: 20px;
+    border-radius: 7px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 25px;
+    padding: 15px;
+    color: #657487;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: 95%;
+        margin: 18px auto;
+    }
+
+    header, .panel {
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Security Scanner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <div class="shield">🛡️</div>
+            <h1>Cloud Security Scanner</h1>
+            <p>Cloud Security Misconfiguration Detection System</p>
+        </header>
+
+        <section class="panel">
+            <h2>Cloud Configuration Scanner</h2>
+            <p>Enter your cloud configuration in JSON format to identify common security risks.</p>
+            <form method="POST">
+                <label for="config">Configuration (JSON)</label>
+                <textarea id="config" name="config" required spellcheck="false">{{ config_text }}</textarea>
+                <button type="submit">Scan Cloud Security</button>
+            </form>
+            <p class="hint">This demo checks five configuration values. It does not connect to a real cloud account.</p>
+        </section>
+
+        {% if error %}
+        <section class="error" role="alert">
+            <h2>Input Error</h2>
+            <p>{{ error }}</p>
+        </section>
+        {% endif %}
+
+        {% if scanned %}
+        <section class="panel results">
+            <h2>Security Scan Results</h2>
+            {% if findings %}
+                <h3 class="danger">Security Issues Found: {{ findings|length }}</h3>
+                {% for item in findings %}
+                <article class="finding">
+                    <h3>⚠ {{ item.risk }}</h3>
+                    <p><strong>Recommendation:</strong> {{ item.recommendation }}</p>
+                </article>
+                {% endfor %}
+            {% else %}
+                <div class="success">
+                    <h3>✓ No Security Misconfigurations Found!</h3>
+                    <p>All five checked settings passed.</p>
+                </div>
+            {% endif %}
+        </section>
+        {% endif %}
+
+        <footer>Cloud Security Project · Python, Flask, HTML &amp; CSS</footer>
+    </main>
+</body>
+</html>
